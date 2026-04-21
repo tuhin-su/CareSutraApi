@@ -5,11 +5,11 @@ using System.Threading.Tasks;
 
 namespace BabyQueen.DAL
 {
-    public class SqliteUserRepository : IUserRepository
+    public class PostgresUserRepository : IUserRepository
     {
         private readonly AppDbContext _context;
 
-        public SqliteUserRepository(AppDbContext context)
+        public PostgresUserRepository(AppDbContext context)
         {
             _context = context;
         }
