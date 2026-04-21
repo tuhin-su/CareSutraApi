@@ -41,6 +41,7 @@ builder.Services.AddScoped<ICacheService, RedisCacheService>();
 
 // 4. Add Application Layer (BAL)
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IPermissionService, PermissionService>();
 
 // 5. Configure JWT Authentication
 builder.Services.AddAuthentication(options =>

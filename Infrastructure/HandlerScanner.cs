@@ -157,6 +157,12 @@ namespace BabyQueen.Infrastructure
                 routeBuilder
                     .WithTags(handlerType.Name.Replace("Handler", ""))
                     .WithName($"{handlerType.Name}_{method.Name}");
+
+                var permissionAttr = method.GetCustomAttribute<RequiredPermissionAttribute>();
+                if (permissionAttr != null)
+                {
+                    routeBuilder.WithMetadata(permissionAttr);
+                }
                 
                 var returnType = method.ReturnType;
                 if (returnType.IsGenericType && returnType.GetGenericTypeDefinition() == typeof(Task<>))

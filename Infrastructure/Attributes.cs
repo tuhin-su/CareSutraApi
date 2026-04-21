@@ -56,5 +56,15 @@ namespace BabyQueen.Infrastructure
         {
             MiddlewareType = middlewareType;
         }
+    [AttributeUsage(AttributeTargets.Method, AllowMultiple = false)]
+    public class RequiredPermissionAttribute : Attribute
+    {
+        public string Module { get; }
+        public string Action { get; }
+        public RequiredPermissionAttribute(string module, string action)
+        {
+            Module = module;
+            Action = action;
+        }
     }
 }
