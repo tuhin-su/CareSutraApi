@@ -1,0 +1,47 @@
+# .NET Core
+[Bb]in/
+[Oo]bj/
+*.exe
+*.dll
+*.pdb
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+
+# Visual Studio
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Databases
+*.db
+*.db-shm
+*.db-wal
+local.db
+
+# Environment Secrets
+appsettings.Development.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Assets
+assets/
+Assets/
+
+# Nix
+.nix-node-packages/
+/result
