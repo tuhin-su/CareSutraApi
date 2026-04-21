@@ -1,0 +1,158 @@
+@baseUrl = http://localhost:5000
+@authToken = YOUR_JWT_TOKEN
+
+# --- Auth Module ---
+
+### Register a new user
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+    "email": "test@example.com",
+    "password": "password123",
+    "name": "testuser"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "test@example.com",
+    "password": "password123"
+}
+
+### Get Current User Profile
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{authToken}}
+
+
+# --- Identity Module ---
+
+### Get all users
+GET {{baseUrl}}/identity/users
+Authorization: Bearer {{authToken}}
+
+### Get all roles
+GET {{baseUrl}}/identity/roles
+Authorization: Bearer {{authToken}}
+
+### Get all permissions
+GET {{baseUrl}}/identity/permissions
+Authorization: Bearer {{authToken}}
+
+
+# --- Organization Module ---
+
+### Get all organizations
+GET {{baseUrl}}/organizations
+Authorization: Bearer {{authToken}}
+
+### Create organization
+POST {{baseUrl}}/organizations
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+    "name": "Test Hospital",
+    "type": "hospital",
+    "address": "456 Health St",
+    "city": "New York",
+    "state": "NY",
+    "email": "contact@testhospital.com",
+    "isActive": true
+}
+
+### Get all employees
+GET {{baseUrl}}/organizations/employees
+Authorization: Bearer {{authToken}}
+
+
+# --- Healthcare Module ---
+
+### Get all patients
+GET {{baseUrl}}/healthcare/patients
+Authorization: Bearer {{authToken}}
+
+### Create patient
+POST {{baseUrl}}/healthcare/patients
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+    "name": "Jane Smith",
+    "phone": "9876543210",
+    "gender": "female",
+    "dob": "1990-05-15",
+    "bloodGroup": "O+"
+}
+
+### Get all doctors
+GET {{baseUrl}}/healthcare/doctors
+Authorization: Bearer {{authToken}}
+
+### Get all appointments
+GET {{baseUrl}}/healthcare/appointments
+Authorization: Bearer {{authToken}}
+
+
+# --- Clinical Module ---
+
+### Get all prescriptions
+GET {{baseUrl}}/clinical/prescriptions
+Authorization: Bearer {{authToken}}
+
+### Create prescription
+POST {{baseUrl}}/clinical/prescriptions
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+    "diagnosis": "Common Cold",
+    "notes": "Rest and plenty of fluids",
+    "items": [
+        {
+            "medicineName": "Paracetamol",
+            "dosage": "500mg",
+            "frequency": "Three times a day",
+            "duration": "3 days"
+        }
+    ]
+}
+
+
+# --- Finance Module ---
+
+### Get all bills
+GET {{baseUrl}}/finance/bills
+Authorization: Bearer {{authToken}}
+
+### Get all sales
+GET {{baseUrl}}/finance/sales
+Authorization: Bearer {{authToken}}
+
+### Get all claims
+GET {{baseUrl}}/finance/claims
+Authorization: Bearer {{authToken}}
+
+### Get all plans
+GET {{baseUrl}}/finance/plans
+Authorization: Bearer {{authToken}}
+
+
+# --- Inventory Module ---
+
+### Get all medicines
+GET {{baseUrl}}/inventory/medicines
+Authorization: Bearer {{authToken}}
+
+### Get inventory stock
+GET {{baseUrl}}/inventory
+Authorization: Bearer {{authToken}}
+
+
+# --- System Module ---
+
+### Get all notifications
+GET {{baseUrl}}/system/notifications
+Authorization: Bearer {{authToken}}
