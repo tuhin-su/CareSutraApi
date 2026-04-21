@@ -60,7 +60,7 @@ namespace BabyQueen.Infrastructure
             
             var mapHubMethod = typeof(HubEndpointRouteBuilderExtensions)
                 .GetMethods()
-                .First(m => m.Name == "MapHub" && m.IsGenericMethod && m.GetParameters().Length == 2)
+                .First(m => m.Name == "MapHub" && m.IsGenericMethod && m.GetGenericArguments().Length == 1 && m.GetParameters().Length == 2)
                 .MakeGenericMethod(handlerType);
 
             var routeBuilder = (IEndpointConventionBuilder)mapHubMethod.Invoke(null, new object[] { endpoints, fullPath })!;
@@ -185,7 +185,7 @@ namespace BabyQueen.Infrastructure
                 // We use reflection to call the generic .AddEndpointFilter<T>() method
                 var methodInfo = typeof(EndpointFilterExtensions)
                     .GetMethods()
-                    .FirstOrDefault(m => m.Name == "AddEndpointFilter" && m.IsGenericMethod && m.GetParameters().Length == 1);
+                    .FirstOrDefault(m => m.Name == "AddEndpointFilter" && m.IsGenericMethod && m.GetGenericArguments().Length == 1 && m.GetParameters().Length == 1);
 
                 if (methodInfo != null)
                 {
