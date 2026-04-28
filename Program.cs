@@ -30,9 +30,9 @@ builder.Services.AddMemoryCache();
 
 // 3. Add Persistence Layer (DAL)
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-builder.Services.AddScoped<IUserRepository, SqliteUserRepository>();
+builder.Services.AddScoped<IUserRepository, PostgresUserRepository>();
 builder.Services.AddScoped<ICacheService, MemoryCacheService>();
 
 // 4. Add Application Layer (BAL)
