@@ -30,7 +30,8 @@ namespace BabyQueen.BAL
                 Id = Guid.NewGuid(),
                 Username = request.Username,
                 Email = request.Email,
-                PasswordHash = request.Password
+                PasswordHash = request.Password,
+                Name = request.Username // Fallback for Name
             };
 
             await _userRepository.AddAsync(user);
@@ -80,9 +81,9 @@ namespace BabyQueen.BAL
 
             var claims = new[]
             {
-                new Claim(ClaimTypes.Name, user.Username),
-                new Claim(ClaimTypes.Email, user.Email),
-                new Claim(ClaimTypes.NameIdentifier, user.Id.ToString())
+                new System.Security.Claims.Claim(ClaimTypes.Name, user.Username),
+                new System.Security.Claims.Claim(ClaimTypes.Email, user.Email),
+                new System.Security.Claims.Claim(ClaimTypes.NameIdentifier, user.Id.ToString())
             };
 
             var token = new JwtSecurityToken(

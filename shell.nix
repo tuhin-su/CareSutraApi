@@ -3,6 +3,7 @@
 pkgs.mkShell {
   buildInputs = [
     pkgs.dotnet-sdk_8
+    pkgs.flatbuffers
   ];
 
   shellHook = ''
