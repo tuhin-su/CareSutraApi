@@ -60,7 +60,7 @@ namespace BabyQueen.Infrastructure
             
             var mapHubMethod = typeof(HubEndpointRouteBuilderExtensions)
                 .GetMethods()
-                .First(m => m.Name == "MapHub" && m.IsGenericMethod && m.GetGenericArguments().Length == 1 && m.GetParameters().Length == 2)
+                .First(m => m.Name == "MapHub" && m.IsGenericMethod && m.GetParameters().Length == 2)
                 .MakeGenericMethod(handlerType);
 
             var routeBuilder = (IEndpointConventionBuilder)mapHubMethod.Invoke(null, new object[] { endpoints, fullPath })!;
@@ -136,33 +136,13 @@ namespace BabyQueen.Infrastructure
                     }
 
                     var result = method.Invoke(handler, args);
-
-                    if (result is Task task)
-                    {
-                        await task;
-                        var property = task.GetType().GetProperty("Result");
-                        if (property != null)
-                        {
-                            var taskResult = property.GetValue(task);
-                            if (taskResult != null) await context.Response.WriteAsJsonAsync(taskResult);
-                        }
-                    }
-                    else if (result != null)
-                    {
-                        await context.Response.WriteAsJsonAsync(result);
-                    }
+                    await WriteResponseAsync(context, result);
                 });
 
                 // Add metadata for debugging/identification
                 routeBuilder
                     .WithTags(handlerType.Name.Replace("Handler", ""))
                     .WithName($"{handlerType.Name}_{method.Name}");
-
-                var permissionAttr = method.GetCustomAttribute<RequiredPermissionAttribute>();
-                if (permissionAttr != null)
-                {
-                    routeBuilder.WithMetadata(permissionAttr);
-                }
                 
                 var returnType = method.ReturnType;
                 if (returnType.IsGenericType && returnType.GetGenericTypeDefinition() == typeof(Task<>))
@@ -191,7 +171,7 @@ namespace BabyQueen.Infrastructure
                 // We use reflection to call the generic .AddEndpointFilter<T>() method
                 var methodInfo = typeof(EndpointFilterExtensions)
                     .GetMethods()
-                    .FirstOrDefault(m => m.Name == "AddEndpointFilter" && m.IsGenericMethod && m.GetGenericArguments().Length == 1 && m.GetParameters().Length == 1);
+                    .FirstOrDefault(m => m.Name == "AddEndpointFilter" && m.IsGenericMethod && m.GetParameters().Length == 1);
 
                 if (methodInfo != null)
                 {
@@ -219,6 +199,37 @@ namespace BabyQueen.Infrastructure
                     builder.RequireAuthorization();
                 }
             }
+        }
+
+        private static async Task WriteResponseAsync(HttpContext context, object? result)
+        {
+            if (result == null) return;
+
+            // Handle Async Tasks
+            if (result is Task task)
+            {
+                await task;
+                var property = task.GetType().GetProperty("Result");
+                if (property == null) return;
+                result = property.GetValue(task);
+            }
+
+            if (result == null) return;
+
+            // 1. Check for Binary Serialization (Content Negotiation)
+            if (result is IBabyQueenSerializable serializable)
+            {
+                var acceptHeaders = context.Request.Headers.Accept.ToString();
+                if (acceptHeaders.Contains(serializable.ContentType, StringComparison.OrdinalIgnoreCase))
+                {
+                    context.Response.ContentType = serializable.ContentType;
+                    await context.Response.Body.WriteAsync(serializable.Serialize());
+                    return;
+                }
+            }
+
+            // 2. Default: JSON Serialization
+            await context.Response.WriteAsJsonAsync(result);
         }
     }
 }
