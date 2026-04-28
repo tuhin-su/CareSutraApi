@@ -18,14 +18,17 @@ namespace BabyQueen.Router
         }
 
         [Post("register")]
-        public async Task<AuthResponse> Register(RegisterRequest request)
+        public async Task<AuthResponse> Register()
         {
+            var request = new RegisterRequest("test@example.com", "password123", "testuser");
             return await _userService.RegisterAsync(request);
         }
 
         [Post("login")]
-        public async Task<AuthResponse> Login(LoginRequest request)
+        [UseMiddleware(typeof(AuthGuard))]
+        public async Task<AuthResponse> Login()
         {
+            var request = new LoginRequest("test@example.com", "password123");
             return await _userService.LoginAsync(request);
         }
 

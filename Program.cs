@@ -26,22 +26,17 @@ builder.Services.AddSignalR(options =>
 });
 builder.Services.AddAuthorization();
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddStackExchangeRedisCache(options =>
-{
-    options.Configuration = builder.Configuration.GetConnectionString("Redis");
-    options.InstanceName = "BabyQueen_";
-});
+builder.Services.AddMemoryCache();
 
 // 3. Add Persistence Layer (DAL)
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-builder.Services.AddScoped<IUserRepository, PostgresUserRepository>();
-builder.Services.AddScoped<ICacheService, RedisCacheService>();
+builder.Services.AddScoped<IUserRepository, SqliteUserRepository>();
+builder.Services.AddScoped<ICacheService, MemoryCacheService>();
 
 // 4. Add Application Layer (BAL)
 builder.Services.AddScoped<IUserService, UserService>();
-builder.Services.AddScoped<IPermissionService, PermissionService>();
 
 // 5. Configure JWT Authentication
 builder.Services.AddAuthentication(options =>
